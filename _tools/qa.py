@@ -36,7 +36,7 @@ for h in re.findall(r'href="#([^"]+)"', html):
     if h not in ids: fails.append(f'앵커 없음: #{h}')
 for h in re.findall(r'href="(mailto:[^"]+)"', html):
     d = urllib.parse.unquote(h.replace('&amp;', '&'))
-    if not d.startswith('mailto:contact@jisangsolution.com?subject=[GG-WEB'):
+    if not d.startswith('mailto:contact@jisangsolution.com?subject=[GG-WEB]'):
         fails.append(f'mailto 형식: {d[:60]}')
 
 # 4) 렌더 — 2시점(0.3초·3초), 390·1280폭, 가로 넘침·콘솔 오류·외부 요청·용량
