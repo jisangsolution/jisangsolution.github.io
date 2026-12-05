@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jisangsolution.github.io/sitemap.xml
