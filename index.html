@@ -275,8 +275,9 @@ function ping(){try{if(sessionStorage.getItem('gg_copy'))return;sessionStorage.s
 document.querySelectorAll('[data-copy]').forEach(function(b){
   var label=b.textContent;
   b.addEventListener('click',function(){
+    ping();
     var t=b.getAttribute('data-copy');
-    var done=function(){ping();b.textContent='복사했습니다';live.textContent='메일 주소와 내용을 복사했습니다';setTimeout(function(){b.textContent=label;live.textContent='';},2500);};
+    var done=function(){b.textContent='복사했습니다';live.textContent='메일 주소와 내용을 복사했습니다';setTimeout(function(){b.textContent=label;live.textContent='';},2500);};
     if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){b.textContent=t;});}else{b.textContent=t;}
   });
 });

@@ -46,8 +46,9 @@ var a=document.getElementById('open'),c=document.getElementById('copy'),st=docum
 function ping(){try{if(sessionStorage.getItem('gg_copy'))return;sessionStorage.setItem('gg_copy','1');}catch(e){}var f=document.createElement('iframe');f.hidden=true;f.title='';f.src='copy.html';document.body.appendChild(f);}
 window.addEventListener('load',function(){setTimeout(function(){var k='gg_open'+location.pathname;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.href=a.href;},600);});
 c.addEventListener('click',function(){
+  ping();
   var t=document.getElementById('tpl').textContent;
-  var done=function(){ping();c.textContent='복사했습니다';st.textContent='메일 내용을 복사했습니다';setTimeout(function(){c.textContent='내용 전체 복사';st.textContent='';},2500);};
+  var done=function(){c.textContent='복사했습니다';st.textContent='메일 내용을 복사했습니다';setTimeout(function(){c.textContent='내용 전체 복사';st.textContent='';},2500);};
   if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}
 });
 </script>
