@@ -1,4 +1,4 @@
-"""GG 준법·QA 게이트 (A3) v0.1 — push 전 1회 실행.
+"""GG 준법·QA 게이트 (A3) v0.2 — v2.1: go/ 경유 페이지 mailto 검사, Cloudflare 비콘만 외부 요청 허용 — push 전 1회 실행.
 사용: python3 _tools/qa.py [index.html 경로] [스크린샷 출력 폴더]
 종료 코드 0 = 통과, 1 = 실패. '_' 로 시작하는 폴더라 GitHub Pages(Jekyll)에 게시되지 않는다.
 """
@@ -34,10 +34,20 @@ for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html,
 ids = set(re.findall(r'id="([^"]+)"', html))
 for h in re.findall(r'href="#([^"]+)"', html):
     if h not in ids: fails.append(f'앵커 없음: #{h}')
-for h in re.findall(r'href="(mailto:[^"]+)"', html):
-    d = urllib.parse.unquote(h.replace('&amp;', '&'))
-    if not d.startswith('mailto:contact@jisangsolution.com?subject=[GG-WEB]'):
-        fails.append(f'mailto 형식: {d[:60]}')
+GO = os.path.join(os.path.dirname(SRC), 'go')
+pages = [('index', html)] + [(f, open(os.path.join(GO, f), encoding='utf-8').read()) for f in sorted(os.listdir(GO))] if os.path.isdir(GO) else [('index', html)]
+for name, src in pages:
+    for h in re.findall(r'href="(mailto:[^"]+)"', src):
+        d = urllib.parse.unquote(h.replace('&amp;', '&'))
+        if not d.startswith('mailto:contact@jisangsolution.com?subject=[GG-WEB]'):
+            fails.append(f'{name} mailto 형식: {d[:60]}')
+    if name != 'index':
+        if 'noindex' not in src: fails.append(f'{name}: noindex 없음')
+        if name != 'copy.html' and 'href="mailto:' not in src: fails.append(f'{name}: mailto 없음')
+for h in re.findall(r'href="(go/[^"#]+)"', html):
+    if not os.path.isfile(os.path.join(os.path.dirname(SRC), h)): fails.append(f'go 링크 대상 없음: {h}')
+if 'TOKEN_PLACEHOLDER' in ''.join(s for _, s in pages): fails.append('Cloudflare 비콘 토큰 자리표시자 남음')
+ALLOW_EXT = ('https://static.cloudflareinsights.com/', 'https://cloudflareinsights.com/')
 
 # 4) 렌더 — 2시점(0.3초·3초), 390·1280폭, 가로 넘침·콘솔 오류·외부 요청·용량
 with sync_playwright() as p:
@@ -46,7 +56,7 @@ with sync_playwright() as p:
         errs, ext, size = [], [], [0]
         pg = b.new_page(viewport={'width': w, 'height': h})
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        pg.on('request', lambda r: ext.append(r.url) if r.url.startswith('http') else None)
+        pg.on('request', lambda r: ext.append(r.url) if r.url.startswith('http') and not r.url.startswith(ALLOW_EXT) else None)
         pg.on('response', lambda r: size.__setitem__(0, size[0] + len(r.body() or b'')) if r.url.startswith('file:') else None)
         pg.goto('file://' + SRC)
         pg.wait_for_timeout(300); pg.screenshot(path=f'{OUT}/{w}_0.3s.png')

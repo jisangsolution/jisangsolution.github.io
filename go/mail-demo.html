@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>자동화 진단 요청 | 지상솔루션 주식회사</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/plex-kr.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:#16213A;background:#F6F7F9;line-height:1.6;word-break:keep-all}
+main{max-width:640px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:24px;line-height:1.35;margin:0 0 12px}
+p{margin:0 0 16px;color:#2D3748}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #C9D2E3;border-radius:6px;padding:16px;font:inherit;font-size:15px;margin:0 0 16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:6px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.main{background:#16213A;color:#fff;border:1px solid #16213A}
+.sub{background:#fff;color:#16213A;border:1px solid #7A869A}
+.back{color:#4A5568;font-size:15px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){.actions{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<h1>메일 앱을 여는 중입니다.</h1>
+<p>메일 앱이 열리지 않으면(네이버·다음 같은 웹메일을 쓰시는 경우) 아래 내용을 복사해 쓰시는 메일에 붙여 넣어 보내 주세요.</p>
+<pre id="tpl">받는 사람: contact@jisangsolution.com
+제목: [GG-WEB] 자동화 진단 요청(관리비 시연)
+
+출처: 홈페이지(관리비 시연)
+1. 회사(조직 유형):
+2. 반복되는 업무와 주기(예: 매달 안내서 20건):
+3. 지금 쓰는 도구(예: 엑셀, 한글):
+</pre>
+<div class="actions">
+<button class="btn main" type="button" id="copy">내용 전체 복사</button>
+<a class="btn sub" id="open" href="mailto:contact@jisangsolution.com?subject=%5BGG-WEB%5D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EC%A7%84%EB%8B%A8%20%EC%9A%94%EC%B2%AD%28%EA%B4%80%EB%A6%AC%EB%B9%84%20%EC%8B%9C%EC%97%B0%29&amp;body=%EC%B6%9C%EC%B2%98%3A%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%28%EA%B4%80%EB%A6%AC%EB%B9%84%20%EC%8B%9C%EC%97%B0%29%0A1.%20%ED%9A%8C%EC%82%AC%28%EC%A1%B0%EC%A7%81%20%EC%9C%A0%ED%98%95%29%3A%0A2.%20%EB%B0%98%EB%B3%B5%EB%90%98%EB%8A%94%20%EC%97%85%EB%AC%B4%EC%99%80%20%EC%A3%BC%EA%B8%B0%28%EC%98%88%3A%20%EB%A7%A4%EB%8B%AC%20%EC%95%88%EB%82%B4%EC%84%9C%2020%EA%B1%B4%29%3A%0A3.%20%EC%A7%80%EA%B8%88%20%EC%93%B0%EB%8A%94%20%EB%8F%84%EA%B5%AC%28%EC%98%88%3A%20%EC%97%91%EC%85%80%2C%20%ED%95%9C%EA%B8%80%29%3A%0A">메일 앱 다시 열기</a>
+</div>
+<p class="sr-only" role="status" aria-live="polite" id="st"></p>
+<a class="back" href="../#contact">← 홈페이지로 돌아가기</a>
+</main>
+<script>
+var a=document.getElementById('open'),c=document.getElementById('copy'),st=document.getElementById('st');
+function ping(){try{if(sessionStorage.getItem('gg_copy'))return;sessionStorage.setItem('gg_copy','1');}catch(e){}var f=document.createElement('iframe');f.hidden=true;f.title='';f.src='copy.html';document.body.appendChild(f);}
+window.addEventListener('load',function(){setTimeout(function(){var k='gg_open'+location.pathname;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.href=a.href;},600);});
+c.addEventListener('click',function(){
+  var t=document.getElementById('tpl').textContent;
+  var done=function(){ping();c.textContent='복사했습니다';st.textContent='메일 내용을 복사했습니다';setTimeout(function(){c.textContent='내용 전체 복사';st.textContent='';},2500);};
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}
+});
+</script>
+<!--CF-BEACON-->
+</body>
+</html>
