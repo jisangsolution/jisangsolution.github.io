@@ -256,15 +256,15 @@ footer{padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;g
 <summary>개인정보 처리방침</summary>
 <ul>
 <li>처리 목적: 문의에 답하는 데에만 씁니다.</li>
-<li>처리 항목: 보내 주신 메일의 이름, 메일 주소, 연락처, 문의 내용</li>
+<li>처리 항목: 보내 주신 메일의 이름, 메일 주소, 연락처, 문의 내용. 방문 통계로는 본 페이지, 들어온 경로, 기기·브라우저 종류만 집계합니다.</li>
 <li>보유 기간과 파기: 답변을 마친 뒤 1년 보관하고, 전자 파일은 복구할 수 없게 지웁니다.</li>
 <li>제3자 제공: 하지 않습니다.</li>
-<li>처리 위탁: 문의 메일은 Cloudflare(메일 전달)를 거쳐 네이버 메일로 받습니다.</li>
-<li>국외 이전: 메일 전달(Cloudflare, Inc., 미국)과 사이트 호스팅(GitHub, Inc., 미국) 과정에서 메일 주소·문의 내용·접속 IP가 해당 업체 서버를 거칩니다. 이전을 원하지 않으시면 문의 메일을 보내지 않으시면 되며, 이 경우 회신을 받을 수 없습니다.</li>
-<li>쿠키·분석 도구: 쓰지 않습니다. 다만 호스팅 업체(GitHub)가 보안 목적으로 접속 IP 주소를 기록합니다.</li>
+<li>처리 위탁: 문의 메일은 Cloudflare(메일 전달)를 거쳐 네이버 메일로 받습니다. 방문 통계는 Cloudflare Web Analytics로 집계합니다.</li>
+<li>국외 이전: 메일 전달·방문 통계(Cloudflare, Inc., 미국)와 사이트 호스팅(GitHub, Inc., 미국) 과정에서 메일 주소·문의 내용·접속 IP·브라우저 정보가 해당 업체 서버를 거칩니다. 이전을 원하지 않으시면 문의 메일을 보내지 않으시면 되며, 이 경우 회신을 받을 수 없습니다.</li>
+<li>쿠키·분석 도구: 방문 통계에 Cloudflare Web Analytics를 씁니다. Cloudflare는 이 도구가 쿠키나 기기 저장 공간을 쓰지 않고 방문자 개인을 식별하지 않는다고 밝히고 있습니다. 호스팅 업체(GitHub)는 보안 목적으로 접속 IP 주소를 기록합니다.</li>
 <li>권리 행사: 열람, 정정, 삭제, 처리 정지는 위 메일로 요청하실 수 있습니다.</li>
 <li>개인정보 보호책임자: 지창배, contact@jisangsolution.com</li>
-<li>시행일: 2026년 12월</li>
+<li>시행일: 2026년 12월(방문 통계 항목 추가 2026년 12월)</li>
 </ul>
 </details>
 </footer>
@@ -285,5 +285,6 @@ if(demo&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:
   new IntersectionObserver(function(es){es.forEach(function(e){demo.classList.toggle('play',e.isIntersecting);});},{threshold:.4}).observe(demo);
 }
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e96558efc0184fd18c70b1ed4191e424"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
