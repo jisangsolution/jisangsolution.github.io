@@ -55,6 +55,7 @@ with sync_playwright() as p:
     for w, h in ((390, 844), (1280, 800)):
         errs, ext, size = [], [], [0]
         pg = b.new_page(viewport={'width': w, 'height': h})
+        pg.route(re.compile(r'https://(static\.)?cloudflareinsights\.com/.*'), lambda r: r.fulfill(status=200, body='', content_type='application/javascript'))  # 비콘은 실서버 검증(U-GG-13)
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
         pg.on('request', lambda r: ext.append(r.url) if r.url.startswith('http') and not r.url.startswith(ALLOW_EXT) else None)
         pg.on('response', lambda r: size.__setitem__(0, size[0] + len(r.body() or b'')) if r.url.startswith('file:') else None)
